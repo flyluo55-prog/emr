@@ -81,10 +81,11 @@ public sealed class DocumentDomTests
     [Fact]
     public void Container_ShouldRejectAddingNodeThatAlreadyHasParent()
     {
-        var document = CreateDocumentWithField(out var field);
+        var document = CreateDocumentWithField(out _);
         var section = Assert.IsType<SectionNode>(document.Children[0]);
 
-        Assert.Throws<InvalidOperationException>(() => section.Append(field));
+        Assert.Throws<InvalidOperationException>(() => document.Append(section));
+        Assert.Single(document.Children);
     }
 
     [Fact]
